@@ -1,1 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DACS 2027</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e40af; 
+            --accent: #4f46e5; 
+            --bg-light: #f8fafc; 
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-dim: #64748b;
+            --header-gradient: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-light); 
+            color: var(--text-main); 
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Refined Light Header with Logo --- */
+        header {
+            background: var(--header-gradient);
+            padding: 50px 20px;
+            text-align: center;
+            color: var(--text-main);
+            border-top: 5px solid var(--primary);
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+        }
+
+        .header-content {
+            max-width: 1050px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .header-logo-box {
+            background: #ffffff;
+            padding: 12px 18px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-logo-box img {
+            max-height: 120px;
+            width: auto;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+            flex: 1;
+            min-width: 280px;
+        }
+
+        header h1 { 
+            font-size: clamp(1.6rem, 3.2vw, 2.3rem); 
+            margin-bottom: 12px; 
+            color: #0f172a;
+            line-height: 1.25;
+            font-weight: 700;
+        }
+
+        header h2 { 
+            font-size: 1.05rem; 
+            font-weight: 500; 
+            color: var(--text-dim); 
+            margin-bottom: 4px; 
+            border: none;
+            padding: 0;
+        }
+
+        header a { 
+            color: var(--primary); 
+            text-decoration: none; 
+            font-weight: 600;
+            border-bottom: 1px solid transparent;
+            transition: 0.2s;
+        }
+
+        header a:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a button {
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1px solid #cbd5e1;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        nav a button:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        main { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+
+        section {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        section h2 { 
+            color: var(--primary); 
+            margin-bottom: 25px; 
+            font-size: 1.8rem; 
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        .update-box {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .update-box h3 { font-size: 1rem; margin: 10px 0; color: #b91c1c; }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: #f1f5f9;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* --- Flashy Partner Section at Bottom --- */
+        .partner-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        .highlight-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            overflow: hidden;
+        }
+
+        .highlight-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+            background-size: 200% 100%;
+            animation: moveGradient 3s linear infinite;
+        }
+
+        @keyframes moveGradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(30, 64, 175, 0.15);
+            border-color: var(--accent);
+        }
+
+        .highlight-card h3 {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+            font-weight: 700;
+        }
+
+        .highlight-card img {
+            max-width: 260px;
+            height: auto;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.05));
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: #1e293b;
+            color: #f8fafc;
+            margin-top: 60px;
+        }
+
+        .sponsors { width: 100%; max-width: 600px; margin: 0 auto 30px; }
+        .sponsor img { filter: grayscale(1); opacity: 0.5; width: 80px; }
+
+        @media (max-width: 768px) {
+            header { padding: 35px 15px; }
+            .header-content { flex-direction: column; gap: 20px; }
+            .header-text { text-align: center; }
+            .partner-section { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="header-logo-box">
+                <img src="dacs_logo_2027.png" alt="DACS 2027 Logo">
+            </div>
+            <div class="header-text">
+                <h1>10<sup>th</sup> International Conference on Data Analytics and Cyber Security (DACS 2026)</h1>
+                <h2>December 16-18, 2027</h2>
+                <h2>Dallas, Texas, USA</h2>
+                <h2><a href="https://twu.edu/"><u>Texas Woman's University</u></a></h2>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home"><button>Home</button></a></li>
+            <li><a href="OrgCommittee.html"><button>Organizing Committee</button></a></li>
+            <li><a href="cfp.html"><button>Call for Papers</button></a></li>
+            <li><a href="Submission.html"><button>Submission</button></a></li>
+            <li><a href="Registration.html"><button>Registration</button></a></li>
+            <li><a href="camera-ready.html"><button>Camera-Ready</button></a></li>
+            <li><a href="https://icdacs.github.io/"><button>Previous Editons</button></a></li>
+            <li><a href="#venue"><button>Venue</button></a></li>
+            <li><a href="#contact"><button>Contact</button></a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="home">
+            <div class="update-box">
+                <h2 style="border:none; padding:0; margin-bottom:15px; color:#b91c1c;">Recent Updates</h2>
+                <h3>The 10<sup>th</sup> edition is scheduled to be hosted in Dallas, Texas, USA.</h3>
+            </div>
+            
+            <p>The digital age has forged two vital weapons for navigating its vast information seas: data analytics and cyber security. Data analytics empowers organizations to dive deep into vast datasets, extracting valuable insights that drive informed decisions, optimize operations, and unlock competitive advantages. From healthcare to finance, data analysis fuels innovation, boosting efficiency, customer satisfaction, and the overall digital landscape. Cyber security, the silent guardian, stands watch over the digital world's critical infrastructure and sensitive data. As our digital reliance grows, protecting financial transactions, national security, and personal information becomes paramount. Cyber professionals wield advanced tools like encryption and intrusion detection to combat evolving threats and maintain the integrity of digital systems.</p>
+            <p>These fields are not solitary sentinels, but interdependent allies. Data analytics illuminates vulnerabilities, identifies threats, and supports incident response, empowering cyber security. Cyber security, in turn, safeguards data and ensures the insights derived are reliable and trustworthy. As the digital world evolves, both data insights and cyber defense will adapt. Data analysis will leverage AI and machine learning for even deeper, actionable insights, while cyber security will embrace new technologies to combat emerging threats and preserve the integrity of our digital future. This symbiotic relationship is crucial for navigating the ever-changing digital landscape and ensuring a secure and prosperous future.</p>
+            <p>The International Conference on Data Analytics and Cyber Security (DACS) aims to bring together researchers, practitioners, and industry experts from around the globe to explore the latest advancements and emerging trends in these two interconnected fields. The conference will provide a platform for sharing cutting-edge research, discussing real-world challenges, and fostering collaborations that will shape the future of data analytics and cyber security.</p>
+
+            <h2 style="margin-top:40px;">Important Dates</h2>
+            <div class="grid-container">
+                <div class="info-card">
+                    <h3 style="color:var(--primary); margin-bottom:10px;">Regular Submission</h3>
+                    <ul>
+                        <li>Paper submission due: <b>August 31, 2027</b></li>
+                        <li>Author notification: <b>September 30, 2027</b></li>
+                        <li>Registration due: <b>October 31, 2027</b></li>
+                        <li>Camera Ready due: <b>October 31, 2027</b></li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3 style="color:var(--primary); margin-bottom:10px;">Fast Track</h3>
+                    <ul>
+                        <li>TBA</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="publications">
+            <h2>Publication Partners</h2>
+            <div class="grid-container">
+                <div class="info-card" style="text-align: center; background: white;">
+                    <img src="../Logo_Springer.png" alt="Springer" style="width: 150px; margin-bottom: 15px;">
+                    <h3>LNNS Series</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-dim);">Lecture Notes in Networks and Systems – SCOPUS Indexed</p>
+                    <p>[Approval Pending]</p>
+                </div>
+
+                <div class="info-card">
+                    <h3 style="color:var(--primary); margin-bottom:10px;">Journal Special Issues</h3>
+                    <ul>
+                        <li>Springer Nature Computer Science (Q1)</li>
+                        <li>Wiley Security and Privacy (IF: 1.5)</li>
+                        <li>Elsevier Alexandria Engineering Journal (IF: 6.2)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="venue">
+            <h2>Conference Venue</h2>
+            <p>Department of Computer Science</p>
+            <p><b>Texas Woman's University, Denton, Texas, USA</b></p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact & Organization</h2>
+            <div class="grid-container">
+                <div>
+                    <h3 style="color:var(--primary)">Organizers</h3>
+                    <p>Dr. Venkata Prasanth Yanambaka</p>
+                </div>
+                <div>
+                    <h3 style="color:var(--primary)">Email</h3>
+                    <p> vyanambaka@twu.edu</p>
+                </div>
+                  <br>
+                  <div>
+                   <p>Prof. Saraju P. Mohanty</p>
+                </div>
+                <div>
+                    <p> Saraju.Mohanty@unt.edu</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="partner-section">
+            <div class="highlight-card">
+                <h3>Host Organization</h3>
+                <h4>Texas Woman's University, USA</h4>
+            </div>
+            
+            <div class="highlight-card">
+                <h3>Co-Host Organization</h3>
+                <h4>Madanapalle Institute of Technology & Science, India</h4>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <table class="sponsors">
+            <tr>
+                <td class="sponsor"><img src="assets/kitten1.jpg" alt="Sponsor 1" style="filter: brightness(0) invert(1);"></td>
+                <td class="sponsor"><img src="assets/kitten2.jpg" alt="Sponsor 2" style="filter: brightness(0) invert(1);"></td>
+                <td class="sponsor"><img src="assets/kitten3.jpg" alt="Sponsor 3" style="filter: brightness(0) invert(1);"></td>
+            </tr>
+        </table>
+        <p>&copy; 2027 DACS Conference Organizers | Texas Woman's University</p>
+        <p style="margin-top:10px;">
+            <a href="#" style="color:#94a3b8; margin: 0 10px;"><i class="fab fa-twitter"></i></a>
+            <a href="#" style="color:#94a3b8; margin: 0 10px;"><i class="fab fa-linkedin"></i></a>
+        </p>
+    </footer>
+
+</body>
+</html>
 

@@ -14,7 +14,7 @@
             --card-bg: #ffffff;
             --text-main: #1e293b;
             --text-dim: #64748b;
-            --header-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            --header-gradient: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -26,15 +26,15 @@
             overflow-x: hidden;
         }
 
-        /* --- Slightly Darker Light Header Matching Section Tone --- */
+        /* --- Darker Top Banner Aligned with Section Title Color (--primary) --- */
         header {
             background: var(--header-gradient);
             padding: 50px 20px;
             text-align: center;
-            color: var(--text-main);
-            border-top: 5px solid var(--primary);
-            border-bottom: 1px solid #cbd5e1;
-            box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+            color: #ffffff;
+            border-top: 5px solid var(--accent);
+            border-bottom: 1px solid #1e3a8a;
+            box-shadow: 0 6px 18px -4px rgba(30, 64, 175, 0.30);
         }
 
         .header-content {
@@ -51,8 +51,8 @@
             background: #ffffff;
             padding: 12px 18px;
             border-radius: 16px;
-            border: 1px solid #cbd5e1;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -73,22 +73,22 @@
         header h1 { 
             font-size: clamp(1.6rem, 3.2vw, 2.3rem); 
             margin-bottom: 12px; 
-            color: #0f172a;
+            color: #ffffff;
             line-height: 1.25;
             font-weight: 700;
         }
 
         header h2 { 
             font-size: 1.05rem; 
-            font-weight: 500; 
-            color: #475569; 
+            font-weight: 400; 
+            color: #dbeafe; 
             margin-bottom: 4px; 
             border: none;
             padding: 0;
         }
 
         header a { 
-            color: var(--primary); 
+            color: #93c5fd; 
             text-decoration: none; 
             font-weight: 600;
             border-bottom: 1px solid transparent;
@@ -96,8 +96,8 @@
         }
 
         header a:hover {
-            color: var(--accent);
-            border-bottom-color: var(--accent);
+            color: #ffffff;
+            border-bottom-color: #ffffff;
         }
 
         nav {

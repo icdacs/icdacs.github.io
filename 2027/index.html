@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DACS 2027</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
@@ -14,7 +14,7 @@
             --card-bg: #ffffff;
             --text-main: #1e293b;
             --text-dim: #64748b;
-            --header-gradient: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            --header-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -26,17 +26,79 @@
             overflow-x: hidden;
         }
 
+        /* --- Slightly Darker Light Header Matching Section Tone --- */
         header {
             background: var(--header-gradient);
-            padding: 80px 20px;
+            padding: 50px 20px;
             text-align: center;
-            color: white;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            color: var(--text-main);
+            border-top: 5px solid var(--primary);
+            border-bottom: 1px solid #cbd5e1;
+            box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.06);
         }
 
-        header h1 { font-size: clamp(1.8rem, 5vw, 3rem); margin-bottom: 15px; }
-        header h2 { font-size: 1.2rem; font-weight: 400; color: #93c5fd; margin-bottom: 5px; }
-        header a { color: white; text-decoration: none; border-bottom: 1px solid #93c5fd; }
+        .header-content {
+            max-width: 1050px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .header-logo-box {
+            background: #ffffff;
+            padding: 12px 18px;
+            border-radius: 16px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-logo-box img {
+            max-height: 120px;
+            width: auto;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+            flex: 1;
+            min-width: 280px;
+        }
+
+        header h1 { 
+            font-size: clamp(1.6rem, 3.2vw, 2.3rem); 
+            margin-bottom: 12px; 
+            color: #0f172a;
+            line-height: 1.25;
+            font-weight: 700;
+        }
+
+        header h2 { 
+            font-size: 1.05rem; 
+            font-weight: 500; 
+            color: #475569; 
+            margin-bottom: 4px; 
+            border: none;
+            padding: 0;
+        }
+
+        header a { 
+            color: var(--primary); 
+            text-decoration: none; 
+            font-weight: 600;
+            border-bottom: 1px solid transparent;
+            transition: 0.2s;
+        }
+
+        header a:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
 
         nav {
             position: sticky;
@@ -85,7 +147,7 @@
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
         }
 
-        h2 { 
+        section h2 { 
             color: var(--primary); 
             margin-bottom: 25px; 
             font-size: 1.8rem; 
@@ -188,7 +250,9 @@
         .sponsor img { filter: grayscale(1); opacity: 0.5; width: 80px; }
 
         @media (max-width: 768px) {
-            header { padding: 40px 15px; }
+            header { padding: 35px 15px; }
+            .header-content { flex-direction: column; gap: 20px; }
+            .header-text { text-align: center; }
             .partner-section { grid-template-columns: 1fr; }
         }
     </style>
@@ -196,10 +260,17 @@
 <body>
 
     <header>
-        <h1>10<sup>th</sup> International Conference on Data Analytics and Cyber Security (DACS 2026)</h1>
-        <h2>December 16-18, 2027</h2>
-        <h2>Dallas, Texas, USA</h2>
-        <h2><a href="https://twu.edu/"><u>Texas Woman's University</u></a></h2>
+        <div class="header-content">
+            <div class="header-logo-box">
+                <img src="dacs_logo_2027.png" alt="DACS 2027 Logo">
+            </div>
+            <div class="header-text">
+                <h1>10<sup>th</sup> International Conference on Data Analytics and Cyber Security (DACS 2027)</h1>
+                <h2>December 16-18, 2027</h2>
+                <h2>Dallas, Texas, USA</h2>
+                <h2><a href="https://twu.edu/"><u>Texas Woman's University</u></a></h2>
+            </div>
+        </div>
     </header>
 
     <nav>
@@ -241,7 +312,7 @@
                 <div class="info-card">
                     <h3 style="color:var(--primary); margin-bottom:10px;">Fast Track</h3>
                     <ul>
-                        <li>TBA</b></li>
+                        <li>TBA</li>
                     </ul>
                 </div>
             </div>
@@ -298,14 +369,12 @@
         <div class="partner-section">
             <div class="highlight-card">
                 <h3>Host Organization</h3>
-            <h4>Texas Woman's University, USA</h4>
-                </a>
+                <h4>Texas Woman's University, USA</h4>
             </div>
             
             <div class="highlight-card">
                 <h3>Co-Host Organization</h3>
-            <h4>Madanapalle Institute of Technology & Science, India</h4>
-                </a>
+                <h4>Madanapalle Institute of Technology & Science, India</h4>
             </div>
         </div>
     </main>

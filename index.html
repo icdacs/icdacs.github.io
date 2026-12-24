@@ -17,6 +17,7 @@
             --header-gradient: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
         }
 
+        html { scroll-behavior: smooth; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
             font-family: 'Inter', sans-serif; 
@@ -45,7 +46,7 @@
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
             z-index: 1000;
-            padding: 15px 0;
+            padding: 15px 15px;
             border-bottom: 1px solid #e2e8f0;
         }
 
@@ -57,16 +58,21 @@
             gap: 10px;
         }
 
+        nav a {
+            text-decoration: none;
+        }
+
         nav a button {
             background: #ffffff;
             color: var(--text-main);
             border: 1px solid #cbd5e1;
-            padding: 8px 16px;
+            padding: 8px 18px;
             border-radius: 20px;
             cursor: pointer;
             transition: 0.3s;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             font-weight: 500;
+            font-family: inherit;
         }
 
         nav a button:hover {
@@ -85,6 +91,7 @@
             margin-bottom: 40px;
             border: 1px solid #e2e8f0;
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            scroll-margin-top: 85px;
         }
 
         h2 { 
@@ -111,7 +118,7 @@
             font-size: 15px;
         }
 
-        /* --- Steering Committee Grid Style --- */
+        /* --- Steering Committee & Award Grid Style --- */
         .committee-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -143,6 +150,30 @@
 
         .member-info b { color: var(--text-main); }
         .member-info span { color: var(--text-dim); font-size: 0.9rem; display: block; }
+
+        .award-note {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            background: #f8fafc;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .award-year {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #1e3a8a;
+            border: 1px solid #c7d2fe;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
 
         /* --- Flashy Partner Card --- */
         .partner-card-wrapper {
@@ -187,7 +218,7 @@
         }
 
         .highlight-card h3 {
-            margin-bottom: 20px; /* Fixed space from 200px to 20px */
+            margin-bottom: 20px;
             font-size: 0.9rem;
             text-transform: uppercase;
             letter-spacing: 3px;
@@ -214,6 +245,8 @@
             header { padding: 40px 15px; }
             section { padding: 25px; }
             .committee-grid { grid-template-columns: 1fr; }
+            nav ul { gap: 8px; }
+            nav a button { padding: 8px 14px; font-size: 0.85rem; }
         }
     </style>
 </head>
@@ -222,6 +255,14 @@
     <header>
         <h1>International Conference on Data Analytics and Cyber Security (DACS)</h1>
     </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home"><button><i class="fas fa-arrow-up" style="margin-right: 6px;"></i>Top of Page</button></a></li>
+            <li><a href="#steering-committee"><button><i class="fas fa-users" style="margin-right: 6px;"></i>Steering Committee</button></a></li>
+            <li><a href="#service-award"><button><i class="fas fa-award" style="margin-right: 6px;"></i>Service Award</button></a></li>
+        </ul>
+    </nav>
 
     <main>
         <section id="history">
@@ -281,6 +322,43 @@
                 </div>
             </div>
             <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 20px; font-style: italic;">*The above names are in alphabetical order.</p>
+        </section>
+
+        <section id="service-award">
+            <h2>Service Award</h2>
+            <p class="award-note">
+                Awarded to individuals who have made outstanding contributions to the organization and success of the DACS conference.
+            </p>
+            <div class="committee-grid">
+                <div class="committee-member">
+                    <i class="fas fa-award"></i>
+                    <div class="member-info">
+                        <b><span class="award-year">2024</span>Sambit Kumar Mishra</b>
+                        <span>SRM University-AP, India</span>
+                    </div>
+                </div>
+                <div class="committee-member">
+                    <i class="fas fa-award"></i>
+                    <div class="member-info">
+                        <b><span class="award-year">2025</span>Samant Saurabh</b>
+                        <span>IIM Bodh Gaya, India</span>
+                    </div>
+                </div>
+                <div class="committee-member">
+                    <i class="fas fa-award"></i>
+                    <div class="member-info">
+                        <b><span class="award-year">2026</span>Morampudi Mahesh Kumar</b>
+                        <span>SRM University-AP, India</span>
+                    </div>
+                </div>
+                <div class="committee-member">
+                    <i class="fas fa-award"></i>
+                    <div class="member-info">
+                        <b><span class="award-year">2027</span>Bibhudatta Sahoo</b>
+                        <span>NIT Rourkela, India</span>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <div class="partner-card-wrapper">
